@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", sans-serif;
+  --color-board-50: #eef6f4;
+  --color-board-100: #d6eae5;
+  --color-board-600: #17695c;
+  --color-board-700: #12544a;
+  --color-board-900: #0c332e;
+  --color-marigold: #f2b134;
+  --color-paper: #f5f7f6;
+  --color-ink: #17212b;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink antialiased; }
+  button, a, select, input[type="file"] { @apply cursor-pointer; }
+  :focus-visible { outline: 2px solid var(--color-marigold); outline-offset: 2px; }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-default disabled:opacity-50;
+}
+
+@layer components {
+  .btn-primary { @apply btn bg-board-600 text-white hover:bg-board-700; }
+  .btn-ghost { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .icon-btn { @apply inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink; }
+  .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm placeholder:text-slate-400 focus:border-board-600 focus:ring-3 focus:ring-board-100 focus:outline-none; }
+  .panel { @apply rounded-xl border border-slate-200 bg-white; }
+}
+
+@media print {
+  body { background: #fff; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
